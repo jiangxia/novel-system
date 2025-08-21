@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novel Workshop - 小说创作工作流原型</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-item:hover { background: rgba(0,0,0,0.05); }
+        .active { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 顶部导航栏 -->
+    <div class="bg-white border-b">
+        <div class="px-6 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-xl font-bold">📚 Novel Workshop</span>
+                <span class="text-sm text-gray-500">智能小说创作平台</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-600 hover:text-gray-900">⚙️ 设置</button>
+                <button class="text-gray-600 hover:text-gray-900">🔔 通知</button>
+                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white">Y</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 工作流进度条 -->
+    <div class="bg-white border-b px-6 py-4">
+        <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center space-x-8">
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center">✓</div>
+                    <span class="text-xs mt-1">需求分析</span>
+                </div>
+                <div class="h-0.5 w-24 bg-green-500"></div>
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center ring-4 ring-blue-100">🌍</div>
+                    <span class="text-xs mt-1 text-blue-600 font-semibold">世界构建</span>
+                </div>
+                <div class="h-0.5 w-24 bg-gray-300"></div>
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center">📚</div>
+                    <span class="text-xs mt-1 text-gray-500">故事规划</span>
+                </div>
+                <div class="h-0.5 w-24 bg-gray-300"></div>
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center">✍️</div>
+                    <span class="text-xs mt-1 text-gray-500">内容创作</span>
+                </div>
+            </div>
+            <span class="text-sm font-medium">进度: 35%</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-blue-600 h-2 rounded-full" style="width: 35%"></div>
+        </div>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="flex h-screen" style="height: calc(100vh - 180px);">
+        
+        <!-- 左侧导航 -->
+        <div class="w-64 bg-white border-r flex flex-col">
+            <div class="p-4 border-b">
+                <h3 class="font-semibold text-sm text-gray-600">项目导航</h3>
+            </div>
+            <div class="flex-1 overflow-y-auto p-2">
+                <!-- 需求文档 -->
+                <div class="mb-2">
+                    <div class="sidebar-item px-3 py-2 rounded cursor-pointer flex items-center">
+                        <span class="mr-2">▼</span>
+                        <span class="mr-2">📝</span>
+                        <span class="text-sm">需求文档</span>
+                    </div>
+                    <div class="ml-6">
+                        <div class="sidebar-item px-3 py-1 rounded cursor-pointer text-sm text-gray-600">brief.md</div>
+                        <div class="sidebar-item px-3 py-1 rounded cursor-pointer text-sm text-gray-600">参考资料.md</div>
+                    </div>
+                </div>
+                
+                <!-- 世界观 -->
+                <div class="mb-2">
+                    <div class="sidebar-item px-3 py-2 rounded cursor-pointer flex items-center">
+                        <span class="mr-2">▼</span>
+                        <span class="mr-2">🌍</span>
+                        <span class="text-sm">世界观</span>
+                    </div>
+                    <div class="ml-6">
+                        <div class="sidebar-item px-3 py-1 rounded cursor-pointer text-sm text-gray-600 active flex items-center">
+                            <span class="mr-2">🗺️</span>地图.map
+                        </div>
+                        <div class="sidebar-item px-3 py-1 rounded cursor-pointer text-sm text-gray-600 flex items-center">
+                            <span class="mr-2">✨</span>魔法体系.md
+                        </div>
+                        <div class="sidebar-item px-3 py-1 rounded cursor-pointer text-sm text-gray-600 flex items-center">
+                            <span class="mr-2">🕐</span>历史.md
+                        </div>
+                        <div class="sidebar-item px-3 py-1 rounded cursor-pointer text-sm text-gray-600 flex items-center">
+                            <span class="mr-2">👥</span>社会.md
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 故事大纲 -->
+                <div class="mb-2">
+                    <div class="sidebar-item px-3 py-2 rounded cursor-pointer flex items-center">
+                        <span class="mr-2">▶</span>
+                        <span class="mr-2">📖</span>
+                        <span class="text-sm">故事大纲</span>
+                    </div>
+                </div>
+                
+                <!-- 章节内容 -->
+                <div class="mb-2">
+                    <div class="sidebar-item px-3 py-2 rounded cursor-pointer flex items-center">
+                        <span class="mr-2">▶</span>
+                        <span class="mr-2">✏️</span>
+                        <span class="text-sm">章节内容</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 底部工具 -->
+            <div class="p-4 border-t space-y-2">
+                <button class="w-full px-3 py-2 text-sm border rounded hover:bg-gray-50">💾 自动保存</button>
+                <button class="w-full px-3 py-2 text-sm border rounded hover:bg-gray-50">📤 导出</button>
+                <button class="w-full px-3 py-2 text-sm border rounded hover:bg-gray-50">🔄 同步</button>
+            </div>
+        </div>
+
+        <!-- 主工作区 -->
+        <div class="flex-1 p-6 overflow-auto">
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold">世界观构建环境</h2>
+                <p class="text-sm text-gray-500 mt-1">创建小说的世界观和背景设定</p>
+            </div>
+            
+            <!-- 标签页 -->
+            <div class="bg-white rounded-lg shadow-sm">
+                <div class="border-b">
+                    <div class="flex space-x-8 px-6">
+                        <button class="py-3 border-b-2 border-blue-500 font-medium text-blue-600">🌍 总览</button>
+                        <button class="py-3 text-gray-600 hover:text-gray-900">🗺️ 地理</button>
+                        <button class="py-3 text-gray-600 hover:text-gray-900">✨ 魔法体系</button>
+                        <button class="py-3 text-gray-600 hover:text-gray-900">👥 社会</button>
+                        <button class="py-3 text-gray-600 hover:text-gray-900">🕐 历史</button>
+                    </div>
+                </div>
+                
+                <!-- 编辑区域 -->
+                <div class="p-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">世界名称</label>
+                            <input type="text" value="艾泽拉斯大陆" class="w-full px-3 py-2 border rounded-md">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">时代背景</label>
+                            <input type="text" value="平行世界的中世纪" class="w-full px-3 py-2 border rounded-md">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">世界描述</label>
+                            <textarea class="w-full px-3 py-2 border rounded-md h-32" 
+                                placeholder="描述这个世界的整体特征...">这是一个魔法与科技并存的世界，古老的魔法传统与新兴的蒸汽技术相互碰撞。大陆被分为三个主要区域：北方的冰封王国、中部的魔法帝国、南方的自由城邦联盟...</textarea>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">保存草稿</button>
+                            <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">AI辅助</button>
+                            <button class="px-4 py-2 border rounded hover:bg-gray-50">预览</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧智能体面板 -->
+        <div class="w-80 bg-white border-l flex flex-col">
+            <!-- 智能体信息 -->
+            <div class="p-4 border-b">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-2xl">🏗️</div>
+                    <div>
+                        <h3 class="font-semibold">架构师智能体</h3>
+                        <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">已激活</span>
+                    </div>
+                </div>
+                <div class="mt-3 space-y-1 text-sm text-gray-600">
+                    <div>🤖 角色: architect</div>
+                    <div>📋 当前任务: 设计世界观</div>
+                </div>
+            </div>
+            
+            <!-- 可用工具 -->
+            <div class="p-4 border-b">
+                <h4 class="text-sm font-semibold mb-2">🔧 可用工具</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-gray-100 px-2 py-1 rounded">地图生成器</span>
+                    <span class="text-xs bg-gray-100 px-2 py-1 rounded">文化设计器</span>
+                    <span class="text-xs bg-gray-100 px-2 py-1 rounded">历史时间线</span>
+                    <span class="text-xs bg-gray-100 px-2 py-1 rounded">魔法系统构建器</span>
+                </div>
+            </div>
+            
+            <!-- AI建议 -->
+            <div class="flex-1 p-4">
+                <h4 class="text-sm font-semibold mb-3">💡 AI建议</h4>
+                <div class="space-y-2">
+                    <div class="bg-blue-50 p-3 rounded text-sm">
+                        <span class="text-blue-600">✨</span> 考虑为这个世界添加独特的地理特征，比如浮空岛屿或地下城市。
+                    </div>
+                    <div class="bg-blue-50 p-3 rounded text-sm">
+                        <span class="text-blue-600">✨</span> 魔法体系可以与社会阶层挂钩，创造更多的冲突点。
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 工作记录 -->
+            <div class="p-4 border-t">
+                <h4 class="text-sm font-semibold mb-2">📜 工作记录</h4>
+                <div class="space-y-1 text-xs text-gray-600">
+                    <div>14:30 - 创建了魔法体系框架</div>
+                    <div>14:25 - 更新了世界地图</div>
+                    <div>14:20 - 开始世界观构建</div>
+                </div>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="p-4 border-t space-y-2">
+                <button class="w-full px-3 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700">
+                    💬 与智能体对话
+                </button>
+                <button class="w-full px-3 py-2 border rounded text-sm hover:bg-gray-50">
+                    切换智能体
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 模拟交互 -->
+    <script>
+        // 模拟文档点击切换智能体
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+                // 添加active类到当前项
+                this.classList.add('active');
+                
+                // 根据点击的文档类型更新智能体
+                const text = this.textContent;
+                const agentInfo = document.querySelector('.w-80 h3');
+                const agentIcon = document.querySelector('.w-80 .text-2xl');
+                const envTitle = document.querySelector('.flex-1 h2');
+                
+                if (text.includes('地图') || text.includes('魔法') || text.includes('历史')) {
+                    agentInfo.textContent = '架构师智能体';
+                    agentIcon.textContent = '🏗️';
+                    envTitle.textContent = '世界观构建环境';
+                } else if (text.includes('章节')) {
+                    agentInfo.textContent = '写手智能体';
+                    agentIcon.textContent = '✍️';
+                    envTitle.textContent = '内容创作环境';
+                } else if (text.includes('大纲')) {
+                    agentInfo.textContent = '规划师智能体';
+                    agentIcon.textContent = '📋';
+                    envTitle.textContent = '大纲规划环境';
+                } else if (text.includes('需求') || text.includes('brief')) {
+                    agentInfo.textContent = '总监智能体';
+                    agentIcon.textContent = '👔';
+                    envTitle.textContent = '需求分析环境';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
